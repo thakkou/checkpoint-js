@@ -1,0 +1,22 @@
+function transformKeys(obj, transformFn) {
+    if (typeof obj !== 'object' || Array.isArray(obj) || obj === null) return obj;
+    return Object.fromEntries(Object.entries(obj).map(
+        ([k, v]) => [transformFn(k), transformKeys(v, transformFn)]
+    ));
+}
+
+// const obj = {
+//   FirstName: "Alice",
+//   LastName: "Doe",
+//   Address: {
+//     StreetName: "Main St",
+//     ZipCode: 12345,
+//   },
+// };
+
+// const toSnakeCase = (key) =>
+//   key
+//     .replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`)
+//     .replace(/^_/, "");
+// const transformed = transformKeys(obj, toSnakeCase);
+// console.log(transformed);
